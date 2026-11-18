@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Personal academic homepage.">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#ffffff">
+    <title>Your Name - Homepage</title>
+    <link rel="icon" href="assets/avatar-placeholder.png" type="image/png">
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="assets/vendor/lucide.min.js"></script>
+    <script defer src="content.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <nav class="top-nav" aria-label="Main navigation">
+          <ul class="visible-links" id="main-navigation">
+            <li class="home-item"><a href="#about-me">Homepage</a></li>
+            <li><a href="#about-me">About me</a></li>
+            <li><a href="#news">News</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#experiences">Experiences</a></li>
+            <li><a href="#selected-preprints">Selected Preprints</a></li>
+            <li><a href="#tech-report">Technical Reports</a></li>
+            <li><a href="#publications">Selected Publications</a></li>
+            <li><a href="#honors-awards">Honors &amp; Awards</a></li>
+            <li><a href="#invited-talks">Invited Talks</a></li>
+            <li><a href="#academic-services">Academic Services</a></li>
+          </ul>
+          <button class="menu-toggle" type="button" aria-label="Open navigation"
+            aria-controls="overflow-navigation" aria-expanded="false" title="Open navigation" hidden>
+            <i data-lucide="menu" aria-hidden="true"></i>
+          </button>
+          <ul class="hidden-links" id="overflow-navigation" hidden></ul>
+        </nav>
+      </div>
+    </header>
+
+    <div class="page-layout">
+      <aside class="profile" aria-label="Personal profile">
+        <div class="profile-box">
+          <div class="avatar-wrap">
+            <img id="avatar" class="avatar" src="assets/avatar-placeholder.png"
+              alt="Profile photo placeholder" width="175" height="229">
+          </div>
+          <div class="profile-identity">
+            <h1 class="profile-name"><span data-profile="name">Your Name</span> (<span data-profile="nativeName">[中文姓名]</span>)</h1>
+            <p class="profile-position" data-profile="position">[身份 / 单位，待填写]</p>
+          </div>
+          <ul class="profile-links" id="profile-links" aria-label="Contact and academic profiles"></ul>
+        </div>
+      </aside>
+
+      <main id="main">
+        <section id="about-me" aria-labelledby="about-heading">
+          <h2 id="about-heading">About Me</h2>
+          <div class="compact-section">
+            <div id="biography"></div>
+            <h3>Research Interests：</h3>
+            <ul id="research-interests"></ul>
+            <p id="research-goal" class="placeholder">[长期研究目标，待填写]</p>
+          </div>
+          <p class="personal-note" id="personal-note" hidden></p>
+        </section>
+
+        <section id="news" aria-labelledby="news-heading">
+          <h2 id="news-heading">🔥 News</h2>
+          <div class="news-scroll compact-section" tabindex="0" aria-label="News updates">
+            <ul id="news-list"></ul>
+          </div>
+        </section>
+
+        <section id="education" aria-labelledby="education-heading">
+          <h2 id="education-heading">📖 Education</h2>
+          <ul class="compact-section experience-list" id="education-list"></ul>
+        </section>
+
+        <section id="experiences" aria-labelledby="experience-heading">
+          <h2 id="experience-heading">💻 Research Experience</h2>
+          <ul class="compact-section experience-list" id="experience-list"></ul>
+        </section>
+
+        <section id="selected-preprints" aria-labelledby="preprints-heading">
+          <h2 id="preprints-heading">📝 Selected Preprints<span class="full-list-wrap">（<span class="full-list">Full List</span>）</span></h2>
+          <p class="section-note">* for corresponding author, <sup>#</sup> for equal contribution. Recent representative preprints.</p>
+          <ul class="publication-list compact-section" id="preprint-list"></ul>
+        </section>
+
+        <section id="tech-report" aria-labelledby="reports-heading">
+          <h2 id="reports-heading">📄 Technical Reports</h2>
+          <ul class="publication-list compact-section" id="report-list"></ul>
+        </section>
+
+        <section id="publications" aria-labelledby="publications-heading">
+          <h2 id="publications-heading">📝 Selected Publications<span class="full-list-wrap">（<span class="full-list">Full List</span>）</span></h2>
+          <p class="section-note">Selected peer-reviewed publications.</p>
+          <div id="publication-list"></div>
+        </section>
+
+        <section id="honors-awards" aria-labelledby="awards-heading">
+          <h2 id="awards-heading">🏆 Honors &amp; Awards</h2>
+          <div class="compact-section" id="awards-list"></div>
+        </section>
+
+        <section id="invited-talks" aria-labelledby="talks-heading">
+          <h2 id="talks-heading">🎤 Invited Talks</h2>
+          <ul class="compact-section" id="talks-list"></ul>
+        </section>
+
+        <section id="academic-services" aria-labelledby="service-heading">
+          <h2 id="service-heading">🔍 Academic Services</h2>
+          <div id="service-list"></div>
+        </section>
+
+        <footer class="site-footer">
+          <p>&copy; <span id="copyright-year"></span> <span data-profile="name">Your Name</span></p>
+        </footer>
+      </main>
+    </div>
+    <noscript><p class="noscript-notice">Please enable JavaScript to view the homepage content.</p></noscript>
+  </body>
+</html>
