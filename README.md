@@ -2,7 +2,7 @@
 
 一个无需安装依赖、无需构建的静态学术主页。按照 dongguanting.github.io 的
 配色、字体、字号、双栏比例、导航溢出菜单、列表排版和栏目顺序搭建，
-没有复制参考作者的个人信息、照片或论文。只有你提供的 GitHub 链接已经填好。
+个人资料、照片与论文条目由 `content.js` 配置。
 
 ## 本地预览
 
@@ -27,10 +27,8 @@
 | `talks` | 邀请报告 |
 | `services` | 审稿等学术服务 |
 
-空字符串显示方括号占位文字，方便确认每个字段的位置。
-不需要的列表条目可以直接删除；数组设为 `[]` 后不再显示该列表的条目。
-未填写的社交链接保留参考站的文字样式，但不会跳转到无效页面。
-简历链接仅在填写 `cv` 后显示。
+不需要的列表条目可以直接删除；部分栏目设为 `[]` 后会同时隐藏栏目和对应导航。
+未填写的社交链接和简历链接不显示。
 
 ### 照片和简历
 
@@ -44,7 +42,8 @@ cv: "assets/cv.pdf",
 ### 添加论文
 
 复制一个 `publications` 数组中的对象，填写相应字段。`type` 可选
-`"publication"`、`"preprint"`、`"report"`。未填写的 Paper、Code、Project
+`"publication"`、`"preprint"`、`"report"`。可以用 `contribution` 和 `status`
+分别记录作者顺位和录用状态。未填写的 Paper、Code、Project
 链接自动隐藏；填写 `abstract` 或 `bibtex` 后会出现对应的展开入口。
 已发表论文按年份分组。与参考站一致，论文以纯文字列表显示，没有缩略图卡片。
 
@@ -88,6 +87,7 @@ Homepage/
 ├── app.js                     渲染、溢出导航和展开交互
 ├── styles.css                 桌面、手机和打印样式
 ├── assets/
+│   ├── photo.jpg              主页头像
 │   ├── avatar-placeholder.png 默认头像占位图
 │   └── vendor/                本地 Lucide 图标库及许可证
 └── .nojekyll                  GitHub Pages 静态发布标记

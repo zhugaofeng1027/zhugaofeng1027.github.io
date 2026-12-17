@@ -75,18 +75,17 @@
   ];
   if (profile.cv) contacts.push({ label: "Curriculum Vitae", icon: "file-text", key: "cv", url: profile.cv });
   contacts.forEach((contact) => {
-    const available = Boolean(safeUrl(contact.url, true));
+    if (!safeUrl(contact.url, true)) return;
     const row = element("li");
-    const node = link(contact.label, contact.url, `profile-link contact-${contact.key}${available ? "" : " unavailable"}`);
+    const node = link(contact.label, contact.url, `profile-link contact-${contact.key}`);
     node.prepend(icon(contact.icon));
-    if (!available) node.title = "待填写";
     row.append(node);
     $("#profile-links").append(row);
   });
-  const wechatRow = element("li");
-  const wechat = element(profile.wechat?.trim() ? "button" : "span", "profile-link", "WeChat");
-  wechat.prepend(icon("messages-square"));
   if (profile.wechat?.trim()) {
+    const wechatRow = element("li");
+    const wechat = element("button", "profile-link", "WeChat");
+    wechat.prepend(icon("messages-square"));
     wechat.type = "button";
     wechat.title = `WeChat: ${profile.wechat}`;
     wechat.addEventListener("click", async () => {
@@ -98,11 +97,9 @@
         wechat.lastChild.textContent = ` ${profile.wechat}`;
       }
     });
-  } else {
-    wechat.title = "待填写";
+    wechatRow.append(wechat);
+    $("#profile-links").append(wechatRow);
   }
-  wechatRow.append(wechat);
-  $("#profile-links").append(wechatRow);
 
   data.about.forEach((paragraph) => {
     $("#biography").append(element("p", paragraph?.trim() ? "" : "placeholder", text(paragraph, "[个人简介，待填写]")));
@@ -112,7 +109,10 @@
     row.append(element("strong", "", text(interest, "[研究方向，待填写]")));
     $("#research-interests").append(row);
   });
-  $("#research-goal").textContent = text(data.goal, "[长期研究目标，待填写]");
+  if (data.goal?.trim()) {
+    $("#research-goal").textContent = data.goal;
+    $("#research-goal").hidden = false;
+  }
   if (data.note?.trim()) {
     $("#personal-note").textContent = data.note;
     $("#personal-note").hidden = false;
@@ -136,8 +136,9 @@
       heading.append(element("strong", "", text(item.dates, "[YYYY.MM - YYYY.MM]")), document.createTextNode(" | "));
       const title = education ? item.degree : item.organization;
       heading.append(link(text(title, education ? "[学位 / 专业，待填写]" : "[单位 / 实验室，待填写]"), item.url));
-      paragraph.append(heading, element("br"));
-      paragraph.append(element("span", "", text(education ? item.institution : item.role, education ? "[学校 / 学院，待填写]" : "[职位 / 研究工作，待填写]")));
+      paragraph.append(heading);
+      const detail = education ? item.institution : item.role;
+      if (detail?.trim()) paragraph.append(element("br"), element("span", "", detail));
       if (item.description?.trim()) paragraph.append(element("br"), element("span", "experience-description", item.description));
       row.append(paragraph);
       $(selector).append(row);
@@ -157,12 +158,12 @@
     const paragraph = element("p");
     const title = element("span", "publication-title");
     title.append(link(text(item.title, "[论文标题，待填写]"), item.paper));
-    paragraph.append(title, element("br"), element("span", "publication-authors", text(item.authors, "[作者列表，待填写]")));
-    if (!item.type || item.type === "publication") {
-      paragraph.append(element("br"), element("span", "publication-venue", text(item.venue, "[会议 / 期刊，待填写]")));
-    } else if (item.venue?.trim()) {
-      paragraph.append(element("br"), element("span", "publication-venue", item.venue));
+    paragraph.append(title);
+    if (item.authors?.trim()) {
+      paragraph.append(element("br"), element("span", "publication-authors", item.authors));
     }
+    const detailsLine = [item.venue, item.contribution, item.status].map((value) => text(value)).filter(Boolean).join(" · ");
+    if (detailsLine) paragraph.append(element("br"), element("span", "publication-venue", detailsLine));
     const resources = element("span", "publication-resources");
     [
       { label: "Homepage", icon: "globe", url: item.project },
@@ -219,7 +220,7 @@
       if (item.organization?.trim()) row.append(document.createTextNode(` (${item.organization})`));
       list.append(row);
     });
-    $("#awards-list").append(element("h3", "", category), list);
+    if (list.childElementCount) $("#awards-list").append(element("h3", "", category), list);
   });
 
   (data.talks || []).forEach((item) => {
@@ -247,6 +248,21 @@
   const nav = $(".top-nav");
   const visibleLinks = $(".visible-links");
   const overflow = $("#overflow-navigation");
+  for (const [section, list] of [
+    ["news", "#news-list"],
+    ["education", "#education-list"],
+    ["experiences", "#experience-list"],
+    ["selected-preprints", "#preprint-list"],
+    ["tech-report", "#report-list"],
+    ["publications", "#publication-list"],
+    ["honors-awards", "#awards-list"],
+    ["invited-talks", "#talks-list"],
+    ["academic-services", "#service-list"],
+  ]) {
+    if ($(list).childElementCount) continue;
+    document.getElementById(section).hidden = true;
+    visibleLinks.querySelector(`a[href="#${section}"]`)?.parentElement.remove();
+  }
   const navItems = [...visibleLinks.children];
   function closeMenu() {
     overflow.hidden = true;

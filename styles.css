@@ -57,12 +57,11 @@ sup { font-size: 75%; }
 .avatar { display: block; width: 75px; height: auto; border-radius: 50%; }
 .profile-identity { min-width: 120px; min-height: 0; padding-left: 10px; flex: 1; }
 .profile-name { font-size: 1.2em; margin: 0; overflow-wrap: anywhere; }
-.profile-position { margin: 10px 0 0; }
+.profile-position { margin: 10px 0 0; white-space: pre-line; }
 .profile-links { flex: 0 0 100%; width: 100%; list-style: none; margin: .75em 0 0; padding: 0; }
 .profile-links li { margin: 0; }
 .profile-link { display: flex; align-items: center; gap: 5px; width: fit-content; max-width: 100%; margin: 0; padding: .25em 0; color: inherit; background: transparent; border: 0; line-height: 1.4; text-align: left; text-decoration: none; }
 a.profile-link:hover, button.profile-link:hover { color: inherit; text-decoration: underline; }
-.profile-link.unavailable { cursor: default; }
 .profile-link .lucide { width: 18.75px; height: 15px; }
 .profile-link.contact-github .lucide { color: #171516; }
 .profile-link.contact-x .lucide { color: #55acee; }
@@ -93,7 +92,6 @@ main p, main li { font-size: 1.1em; }
 .publication-list li { margin-bottom: .5em; }
 .publication-list p { margin-bottom: .5em; }
 .publication-title { font-size: 1.02rem; font-weight: 700; line-height: 1.45; }
-.publication-title > span { color: var(--link); text-decoration: underline; }
 .publication-authors { color: #555; font-size: .84rem; line-height: 1.55; }
 .publication-venue { color: #c00000; font-size: .84rem; line-height: 1.55; font-weight: 700; }
 .publication-resources { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 3px; }
